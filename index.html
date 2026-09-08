@@ -1,0 +1,285 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KISAN SETU | Smart Agriculture Platform</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- ================= NAVBAR ================= -->
+
+<header class="navbar">
+    <button class="profile-menu-btn" onclick="toggleProfilePanel()" aria-label="Open profile menu">
+    ⋮
+</button>
+    <div class="brand" onclick="showPage('home')">
+        <div class="brand-icon">🌱</div>
+        <div>
+            <div class="brand-name">KISAN SETU</div>
+            <div class="brand-subtitle">Smart Agriculture Platform</div>
+        </div>
+    </div>
+
+    <nav>
+        <button onclick="showPage('home')">Home</button>
+        <button onclick="showPage('farmer')">Farmer</button>
+        <button onclick="showPage('buyer')">Buyer</button>
+        <button onclick="showPage('health')">Crop Health</button>
+        <button onclick="showPage('market')">Market</button>
+        <button onclick="showPage('history')">History</button>
+        <button onclick="showPage('official')">Officials</button>
+    </nav>
+
+    <button class="signin-btn" onclick="showPage('signin')">
+        Sign In
+    </button>
+    <!-- NOTIFICATION BUTTON -->
+<button class="notification-btn"
+        onclick="openNotifications()"
+        aria-label="Notifications">
+
+    🔔
+
+    <span class="notification-dot"></span>
+
+</button>
+<!-- NOTIFICATION PANEL -->
+<div id="notificationPanel" class="notification-panel">
+
+    <div class="notification-header">
+
+        <h2>🔔 Notifications</h2>
+
+        <button
+            class="notification-close"
+            onclick="closeNotifications()">
+            ×
+        </button>
+
+    </div>
+
+    <div class="notification-list">
+
+        <div class="notification-item important">
+
+            <div class="notification-icon">🌾</div>
+
+            <div class="notification-content">
+
+                <strong>Crop Health Advisory</strong>
+
+                <p>
+                    Crop disease and pest risk advisory is available
+                    for your selected crop and location.
+                </p>
+
+                <small>Government Agriculture Advisory</small>
+
+            </div>
+
+        </div>
+
+
+        <div class="notification-item">
+
+            <div class="notification-icon">🌦️</div>
+
+            <div class="notification-content">
+
+                <strong>Weather Advisory</strong>
+
+                <p>
+                    Weather conditions may affect crop health.
+                    Check the latest advisory before field operations.
+                </p>
+
+                <small>Agriculture & Weather Update</small>
+
+            </div>
+
+        </div>
+
+
+        <div class="notification-item">
+
+            <div class="notification-icon">💰</div>
+
+            <div class="notification-content">
+
+                <strong>Market Price Update</strong>
+
+                <p>
+                    Check current mandi prices, buyer demand and
+                    suitable selling opportunities.
+                </p>
+
+                <small>Market Information</small>
+
+            </div>
+
+        </div>
+
+
+        <div class="notification-item">
+
+            <div class="notification-icon">🐛</div>
+
+            <div class="notification-content">
+
+                <strong>Pest Alert</strong>
+
+                <p>
+                    Monitor your crop regularly for pest infestation
+                    and follow recommended management practices.
+                </p>
+
+                <small>Crop Protection Advisory</small>
+
+            </div>
+
+        </div>
+
+
+        <div class="notification-item">
+
+            <div class="notification-icon">🏛️</div>
+
+            <div class="notification-content">
+
+                <strong>Government Agriculture Notice</strong>
+
+                <p>
+                    New agriculture schemes, advisories and important
+                    farmer-related announcements can be displayed here.
+                </p>
+
+                <small>Official Agriculture Notification</small>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+</header>
+<!-- PROFILE SIDE PANEL -->
+<div id="profilePanel" class="profile-panel">
+
+    <div class="profile-panel-header">
+        <h2>My Profile</h2>
+
+        <button
+            class="profile-close-btn"
+            onclick="toggleProfilePanel()">
+            ×
+        </button>
+    </div>
+
+    <div class="profile-info">
+
+        <div class="profile-avatar">
+            👤
+        </div>
+
+        <h3 id="profileName">User</h3>
+
+        <p id="profileEmail">Email not available</p>
+
+        <div class="profile-details">
+
+            <div>
+                <strong>Mobile</strong>
+                <span id="profileMobile">Not available</span>
+            </div>
+
+            <div>
+                <strong>Role</strong>
+                <span id="profileRole">Not selected</span>
+            </div>
+
+            <div>
+                <strong>Village</strong>
+                <span id="profileVillage">Not added</span>
+            </div>
+
+            <div>
+                <strong>District</strong>
+                <span id="profileDistrict">Not added</span>
+            </div>
+
+            <div>
+                <strong>State</strong>
+                <span id="profileState">Not added</span>
+            </div>
+
+        </div>
+
+        <button
+            class="profile-edit-btn"
+            onclick="editProfile()">
+            ✏️ Edit Profile
+        </button>
+
+        <button
+            class="profile-logout-btn"
+            onclick="logoutUser()">
+            🚪 Logout
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- ================= MAIN ================= -->
+
+<main id="app"></main>
+
+
+<!-- ================= TOAST ================= -->
+
+<div id="toast"></div>
+
+
+<!-- ================= FOOTER ================= -->
+
+<footer>
+
+    <div>
+        <strong>🌱 KISAN SETU</strong>
+        <p>
+            AI-powered crop health intelligence and transparent agricultural marketplace.
+        </p>
+    </div>
+
+    <div>
+        <strong>Platform</strong>
+        <p>Crop Health</p>
+        <p>Market Intelligence</p>
+        <p>Farmer–Buyer Network</p>
+    </div>
+
+    <div>
+        <strong>Support</strong>
+        <p>Expert Validation</p>
+        <p>Extension Referral</p>
+        <p>Grievance Support</p>
+    </div>
+
+</footer>
+
+
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="script.js"></script>
+</body>
+
+</html>
